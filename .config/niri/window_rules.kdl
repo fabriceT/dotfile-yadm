@@ -1,3 +1,5 @@
+//prefer-no-csd
+
 //******************************************************************************
 //                                 WINDOW RULES
 //******************************************************************************
@@ -8,7 +10,7 @@ window-rule {
     match app-id="firefox" title="^Picture-in-Picture$"
     match app-id="firefox" title="^Incrustation vidéo$"
     // match app-id="org.pulseaudio.pavucontrol"
-    match app-id="com.saivert.pwvucontrol"
+    //  match app-id="com.saivert.pwvucontrol"
     match app-id="opensnitch_ui"
     // match app-id="blueman-manager"
     match app-id="mpv"
@@ -71,3 +73,24 @@ window-rule {
 
     opacity 0.95
 }
+
+window-rule {
+    match app-id="blueman-manager"
+    match app-id="com.saivert.pwvucontrol"
+
+    default-column-width { fixed 400; }
+    open-floating true
+
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+
+
+
+
+
+
+
