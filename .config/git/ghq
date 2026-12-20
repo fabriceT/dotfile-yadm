@@ -1,0 +1,23 @@
+[ghq "https://gitea.kill-swit.ch/Fabrice/"]
+    vcs = git
+    root = ~/Projets
+
+[ghq "https://github.com/melodie11/"]
+    vcs = git
+    root = ~/Projets/Divers/Joyce
+
+[ghq "https://git.sr.ht/~joycem/"]
+    vcs = git
+    root = ~/Projets/Divers/Joyce
+
+[ghq "https://github.com/fabriceT/"]
+    vcs = git
+    root = ~/Projets/Divers
+
+[ghq "https://codeberg.org/FabriceT/"]
+    vcs = git
+    root = ~/Projets/Divers
+
+[ghq "git@git.sr.ht:~fabricet/"]
+    vcs = git
+    root = ~/Projets/Divers

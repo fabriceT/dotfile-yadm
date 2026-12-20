@@ -1,0 +1,3 @@
+[user]
+    email = fabrice.thiroux@net-c.com
+    signingKey = ~/.ssh/id_ed25519-sourcehut.pub
