@@ -10,6 +10,7 @@
 
     "niri/workspaces": {
         //"current-only": true,
+        "hide-empty": true,
 	    "format": "{name} {icon}",
     	"format-icons": {
 		    "int": "",
