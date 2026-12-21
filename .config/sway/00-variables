@@ -1,0 +1,14 @@
+# ~/.config/sway/config.d/00-variables
+
+### Touche modificatrice
+set $mod Mod4
+
+### Applications
+set $terminal sakura
+set $browser  firefox
+set $mediaplayer pragha
+set $editor   /opt/visual-studio-code/bin/code
+set $menu     dmenu_path | bemenu | xargs swaymsg exec --
+
+### Typographie
+font pango:Fira Mono 11px

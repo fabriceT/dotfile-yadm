@@ -1,0 +1,22 @@
+# ~/.config/sway/config.d/10-applications
+
+# Placement automatique par classe / app_id
+assign [class="Code"]       $wp3
+assign [class="firefox"]    $wp2
+assign [app_id="sakura"]    $wp4
+assign [app_id="pragha"]    $wp5
+
+# Lancements
+bindsym $mod+Shift+b exec $browser
+bindsym $mod+Alt+b   [class="firefox"] focus
+
+bindsym $mod+Shift+e exec $editor
+bindsym $mod+Alt+e   [class="Code"] focus
+
+bindsym $mod+Shift+m exec $mediaplayer
+
+# Focus terminal (lancé ailleurs)
+bindsym $mod+Alt+t [app_id="sakura"] focus
+
+# Titre formaté
+for_window [title=".*"] title_format "<b>%title %class</b> (%app_id)"

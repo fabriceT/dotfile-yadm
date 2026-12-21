@@ -1,0 +1,7 @@
+# ~/.config/sway/config.d/15-input
+
+input * {
+    xkb_layout fr
+    # xkb_variant altgr-intl
+    # xkb_options caps:escape,compose:menu,level3:ralt_switch
+}

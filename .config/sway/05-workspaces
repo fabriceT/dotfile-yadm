@@ -1,0 +1,36 @@
+# ~/.config/sway/config.d/05-workspaces
+
+set $wp1 "mail:"
+set $wp2 "internet:"
+set $wp3 "dev:"
+set $wp4 "sys:"
+set $wp5 "media:"
+
+# Navigation entre workspaces
+bindsym $mod+Control+Right     workspace next
+bindsym $mod+Control+Left      workspace prev
+bindsym $mod+Control+Backspace workspace back_and_forth
+
+# Sélection directe
+bindsym $mod+1 workspace $wp1
+bindsym $mod+2 workspace $wp2
+bindsym $mod+3 workspace $wp3
+bindsym $mod+4 workspace $wp4
+bindsym $mod+5 workspace $wp5
+bindsym $mod+6 workspace 6
+bindsym $mod+7 workspace 7
+bindsym $mod+8 workspace 8
+bindsym $mod+9 workspace 9
+bindsym $mod+0 workspace 10
+
+# Déplacement du focus
+bindsym $mod+Left   focus left
+bindsym $mod+Down   focus down
+bindsym $mod+Up     focus up
+bindsym $mod+Right  focus right
+
+# Déplacement de la fenêtre focus
+bindsym $mod+Shift+Left  move left
+bindsym $mod+Shift+Down  move down
+bindsym $mod+Shift+Up    move up
+bindsym $mod+Shift+Right move right

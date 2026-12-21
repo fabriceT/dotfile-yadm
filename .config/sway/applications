@@ -1,0 +1,29 @@
+#
+# Applications
+#
+
+# Your preferred applications
+set $terminal sakura
+set $browser firefox
+set $mediaplayer pragha
+set $editor /opt/visual-studio-code/bin/code
+
+#assign [class="vivaldi-stable"] 4
+assign [class="Code"] $wp3
+assign [class="firefox"] $wp2
+assign [app_id="sakura"] $wp4
+assign [app_id="pragha"] $wp5
+
+bindsym $mod+Shift+b exec $browser
+bindsym $mod+Alt+b [class="firefox"] focus
+
+bindsym $mod+Shift+e exec $editor
+bindsym $mod+Alt+e [class="Code"] focus
+
+bindsym $mod+Shift+m exec $mediaplayer
+# no need to jump to $mediaplayer
+
+# terminal start-up in main config file
+bindsym $mod+Alt+t [app_id="sakura"] focus
+
+for_window [title=".*"] title_format "<b>%title %class</b> (%app_id) - %class"

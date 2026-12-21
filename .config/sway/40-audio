@@ -1,0 +1,12 @@
+# ~/.config/sway/config.d/40-audio
+
+# Volume via pactl (compatible PipeWire-Pulse)
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute        exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# Contrôle Pragha
+bindsym XF86AudioStop exec pragha --stop
+bindsym XF86AudioPlay exec pragha --pause
+bindsym XF86AudioPrev exec pragha --prev
+bindsym XF86AudioNext exec pragha --next

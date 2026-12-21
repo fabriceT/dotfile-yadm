@@ -1,0 +1,24 @@
+# ~/.config/sway/config.d/25-modes
+
+mode "move" {
+    bindsym 1 move container to workspace $wp1
+    bindsym 2 move container to workspace $wp2
+    bindsym 3 move container to workspace $wp3
+    bindsym 4 move container to workspace $wp4
+    bindsym 5 move container to workspace $wp5
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+m mode "move"
+
+mode "resize" {
+    bindsym Left  resize shrink width 10px
+    bindsym Down  resize grow height 10px
+    bindsym Up    resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
