@@ -17,6 +17,7 @@ spawn-at-startup "swayidle" "-w" "timeout" "601" "niri msg action power-off-moni
 spawn-at-startup "xwayland-satellite"
 environment {
     DISPLAY ":0"
+    _JAVA_AWT_WM_NONREPARENTING "1"
 }
 
 // workspace

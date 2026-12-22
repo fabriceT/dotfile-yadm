@@ -17,9 +17,9 @@ recent-windows {
     }
 
     binds {
-        Alt+Tab         { next-window; }
-        Alt+Shift+Tab   { previous-window; }
-        Alt+grave       { next-window     filter="app-id"; }
-        Alt+Shift+grave { previous-window filter="app-id"; }
+        Ctrl+Tab              { next-window; }
+        Ctrl+Shift+Tab        { previous-window; }
+        Mod+twosuperior       { next-window     filter="app-id"; }
+        Mod+Shift+twosuperior { previous-window filter="app-id"; }
     }
 }
