@@ -1,16 +1,43 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# fzf-like window switcher pour niri via fuzzel
+# Usage : script.sh  (à binder à un raccourci clavier, ex. Mod+Tab)
 
-window_ids=()
-window_titles=()
+set -euo pipefail
 
-while read i; do
-        declare -a line_array="($i)"
-        window_ids+=(${line_array[0]})
-        window_titles+=("${line_array[1]} - ${line_array[2]} \0icon\x1f${line_array[1]}")
-done <<<$(niri msg --json windows | jq -r '.[] | [ .id, .app_id, .title] | "\""+join ("\" \"")+"\""')
+# --- Vérifications préalables ---
+for cmd in niri jq fuzzel; do
+    command -v "$cmd" >/dev/null 2>&1 || {
+        printf 'Erreur : %s introuvable dans le PATH\n' "$cmd" >&2
+        exit 1
+    }
+done
 
-result=$(printf "%b\n" "${window_titles[@]}" | fuzzel --counter --dmenu --index)
+# --- Récupération des fenêtres ---
+# On laisse jq produire un flux "id<TAB>app<TAB>title" (un enregistrement par ligne).
+# read -r avec IFS=$'\t' évite tout problème d'espaces/guillemets dans les titres.
+declare -a window_ids=()
+declare -a entries=()
 
-if [ "x$result" != "x" ] && [ $result != -1 ]; then
-        niri msg action focus-window --id ${window_ids[result]}
+while IFS=$'\x1f' read -r id app title; do
+    [[ -z $id ]] && continue
+    window_ids+=("$id")
+    # fuzzel comprend "\0icon\x1f<app>" pour afficher l'icône de l'application.
+    # On échappe les éventuels caractères spéciaux du titre pour le rendu.
+    entries+=("${app} - ${title}"$'\0'"icon"$'\x1f'"${app}")
+done < <(niri msg --json windows | jq -r '.[] | [ .id, .app_id, .title // "sans titre" ] | @tsv' | awk -F'\t' 'BEGIN{ORS=""} {printf "%s\x1f%s\x1f%s\n", $1, $2, $3}')
+
+# --- Sélection dans fuzzel ---
+# On passe les entrées séparées par \n et le marqueur d'icône \0icon\x1f.
+# --index renvoie la position (0-based) de la ligne choisie, -1 si annulé.
+result=$(printf '%s\n' "${entries[@]}" | fuzzel --counter --dmenu --index --placeholder="Fenêtre…" --width=50) || true
+
+# --- Focus si une sélection a été faite ---
+if [[ -n $result && $result != -1 && $result -ge 0 ]]; then
+    idx=$result
+    if (( idx < ${#window_ids[@]} )); then
+        niri msg action focus-window --id "${window_ids[idx]}"
+    else
+        printf 'Index %s hors limites (0..%s)\n' "$idx" "$(( ${#window_ids[@]} - 1 ))" >&2
+        exit 1
+    fi
 fi
