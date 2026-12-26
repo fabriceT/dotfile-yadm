@@ -10,6 +10,16 @@ set -gx CARGO_HOME $XDG_DATA_HOME/cargo
 set -gx GNUPGHOME $XDG_DATA_HOME/gnupg
 set -xg GOPATH $XDG_DATA_HOME/go
 set -gx LESSHISTFILE $XDG_STATE_HOME/less/history
+set -gx SQLITE_HISTORY $XDG_CACHE_HOME/sqlite_history
+set -xg PARALLEL_HOME $XDG_CONFIG_HOME/parallel
+set -xg IMAPFILTER_HOME $XDG_CONFIG_HOME/imapfilter
+set -xg RUSTUP_HOME $XDG_DATA_HOME/rustup
+set -xg MINETEST_USER_PATH $XDG_DATA_HOME/minetest
+set -xg MINIKUBE_HOME $XDG_DATA_HOME/minikube
+set -xg WGETRC $XDG_CONFIG_HOME/wgetrc
+set -xg MBSYNCRC $XDG_CONFIG_HOME/isync/mbsyncrc
+set -xg _JAVA_OPTIONS -Djava.util.prefs.userRoot=$XDG_CONFIG_HOME/java
+set -xg PYTHONSTARTUP $XDG_CONFIG_HOME/python/pythonrc
 
 # Fix act https://github.com/nektos/act/issues/303
 set -gx DOCKER_HOST unix://$XDG_RUNTIME_DIR/podman/podman.sock
@@ -25,6 +35,11 @@ set -gx DIFFPROG delta
 set -gx MERGEPROG mergiraf merge
 
 set -gx SSH_AUTH_SOCK $XDG_RUNTIME_DIR/gcr/ssh
+
+# Aliases XDG (wget, mbsync, dosbox)
+alias wget='wget --hsts-file="$XDG_DATA_HOME/wget-hsts"'
+alias mbsync='mbsync -c "$XDG_CONFIG_HOME/isync/mbsyncrc"'
+alias dosbox='dosbox -conf "$XDG_CONFIG_HOME/dosbox/dosbox.conf"'
 
 if status --is-interactive
     #zoxide init fish | source
